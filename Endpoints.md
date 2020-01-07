@@ -117,7 +117,7 @@ Parameter types for actions can be one of these:
 ### Activate action
 `http POST localhost:8080/devices/<device_id>/actions/<id>/activate`
 
-This expects query parmeters that are the same as the parameters of the action and in the correct ranges.
+This expects query parameters that are the same as the parameters of the action and in the correct ranges.
 Returns an error otherwise.
 
 
@@ -150,12 +150,12 @@ succession.
 ### Add a new scene
 ```
 http POST localhost:8080/scenes name="Movie time" \ 
-  actions:='[
-        {"id": 1}
-        {
-          "id": 2,
-          "params": [{"name": "Level", "value":10}]
-        }
+  actions:='[ \
+        {"id": 1} \
+        { \
+          "id": 2, \
+          "params": [{"name": "Level", "value":10}] \
+        } \
     ]'
 ```
 
@@ -183,3 +183,65 @@ http POST localhost:8080/scenes name="Movie time" \
 `http POST localhost:8080/scenes/<id>/activate`
 
 This will activate all the actions in the scene one after another.
+
+
+
+## Automations
+Automations are set of tasks that will be automatically executed without user input, given a condition is met.
+Currently only time based automations will be supported.
+
+### Create automation
+```
+http POST localhost:8080/automations name="Good morning" \
+  actions:='[ \
+        { "id": 1 } \
+        { \
+          "id": 2, \
+          "params": [{"name": "Level", "value":10}] \
+        } \
+    ] \
+  scenes:='[ \
+        { "id": 1 }, \
+        { "id": 2 } \
+    ] \
+  condition:='{ \
+    "type": "time-of-day", \
+    "time": "9:00" \
+    }'
+```
+
+### List all automations
+`http localhost:8080/automations`
+
+### Get info about an automation
+`http localhost:8080/automations/<id>`
+
+### Response
+```json
+[
+  {
+    "id": 1,
+    "name": "Good morning",
+    "actions": [
+        { "id": 1 }
+        {
+          "id": 2,
+          "params": [{"name": "Level", "value":10}]
+        }
+    ],
+    "scenes": [
+        { "id": 1 }
+        { "id": 2 }
+    ],
+    "condition": { 
+      "type": "time-of-day",
+      "time": "9:00"
+    }
+  }
+]
+```
+
+### Activate an automation
+This can be used to activate an automation manually without it's condition met.
+
+`http localhost:8080/automations/<id>/activate`
