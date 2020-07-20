@@ -7,7 +7,7 @@ I will use a command syntax for the program HTTPie because I want to promote it'
 A device is just an identificator for one of your devices. It can be anything from an actual bulb to some embedded circuit which you have running. It is used basically for a logical storage of actions that can be done on some object.
 
 ### Get all devices registered
-`http localhost:8080/devices`
+`http localhost:8000/api/v1/devices`
 ### Response
 ```json
 [
@@ -19,7 +19,7 @@ A device is just an identificator for one of your devices. It can be anything fr
           "id": 1,
           "name": "Turn on",
           "params": [],
-          "action_link": "localhost:8080/devices/1/actions/1/activate"
+          "action_link": "localhost:8000/api/v1/devices/1/actions/1/activate"
         }
     ]
   }
@@ -27,10 +27,10 @@ A device is just an identificator for one of your devices. It can be anything fr
 ```
 
 ### Add a new device
-`http POST localhost:8080/devices name="Light bulb 1"`
+`http POST localhost:8000/api/v1/devices name="Light bulb 1"`
 
 ### Get device info
-`http localhost:8080/devices/<id>`
+`http localhost:8000/api/v1/devices/<id>`
 
 ### Response
 ```json
@@ -42,12 +42,12 @@ A device is just an identificator for one of your devices. It can be anything fr
           "id": 1,
           "name": "Turn on",
           "params": [],
-          "action_link": "localhost:8080/devices/1/actions/1/activate"
+          "action_link": "localhost:8000/api/v1/devices/1/actions/1/activate"
         },
         {
           "id": 2,
           "name": "Turn off",
-          "action_link": "localhost:8080/devices/1/actions/2/activate"
+          "action_link": "localhost:8000/api/v1/devices/1/actions/2/activate"
         }
     ]
 }
@@ -58,7 +58,7 @@ A device is just an identificator for one of your devices. It can be anything fr
 An action is any type of thing that can be done with a device. From turning it on and off, to setting the bulb's brightness or changing your AC's temperature.
 
 ### Get all actions for device
-`http localhost:8080/devices/<device_id>/actions`
+`http localhost:8000/api/v1/devices/<device_id>/actions`
 
 ### Response
 ```json
@@ -67,24 +67,24 @@ An action is any type of thing that can be done with a device. From turning it o
     "id": 1,
     "name": "Turn on",
     "params": [],
-    "action_link": "localhost:8080/devices/1/actions/1/activate"
+    "action_link": "localhost:8000/api/v1/devices/1/actions/1/activate"
   },
   {
     "id": 2,
     "name": "Turn off",
     "params": [],
-    "action_link": "localhost:8080/devices/1/actions/2/activate"
+    "action_link": "localhost:8000/api/v1/devices/1/actions/2/activate"
   }
 ]
 ```
 
 ### Add a new action to a specific device
-`http POST localhost:8080/devices/<device_id>/actions name=<name>`
+`http POST localhost:8000/api/v1/devices/<device_id>/actions name=<name>`
 
 
 **Example**: 
 ```
-http POST localhost:8080/devices/<device_id>/actions name="Set Brightness"\
+http POST localhost:8000/api/v1/devices/<device_id>/actions name="Set Brightness"\
       params:='[{
           "name": "Level"
           "type": "percentage"
@@ -104,18 +104,18 @@ Parameter types for actions can be one of these:
 
 
 ### Get action info
-`http localhost:8080/devices/<device_id>/actions/<id>`
+`http localhost:8000/api/v1/devices/<device_id>/actions/<id>`
 ```json
 {
   "id": 1,
   "name": "Turn on",
   "params": [],
-  "action_link": "localhost:8080/devices/1/actions/1/activate"
+  "action_link": "localhost:8000/api/v1/devices/1/actions/1/activate"
 }
 ```
 
 ### Activate action
-`http POST localhost:8080/devices/<device_id>/actions/<id>/activate`
+`http POST localhost:8000/api/v1/devices/<device_id>/actions/<id>/activate`
 
 This expects query parameters that are the same as the parameters of the action and in the correct ranges.
 Returns an error otherwise.
@@ -127,7 +127,7 @@ Scenes are just a way to group some actions that you want to happen one after an
 succession.
 
 ### Get all scenes created
-`http localhost:8080/scenes`
+`http localhost:8000/api/v1/scenes`
 ### Response
 ```json
 [
@@ -149,7 +149,7 @@ succession.
 
 ### Add a new scene
 ```
-http POST localhost:8080/scenes name="Movie time" \ 
+http POST localhost:8000/api/v1/scenes name="Movie time" \ 
   actions:='[ \
         {"id": 1} \
         { \
@@ -160,7 +160,7 @@ http POST localhost:8080/scenes name="Movie time" \
 ```
 
 ### Get scene info
-`http localhost:8080/scenes/<id>`
+`http localhost:8000/api/v1/scenes/<id>`
 
 ### Response
 ```json
@@ -180,7 +180,7 @@ http POST localhost:8080/scenes name="Movie time" \
 ```
 
 ### Activate a scene
-`http POST localhost:8080/scenes/<id>/activate`
+`http POST localhost:8000/api/v1/scenes/<id>/activate`
 
 This will activate all the actions in the scene one after another.
 
@@ -192,7 +192,7 @@ Currently only time based automations will be supported.
 
 ### Create automation
 ```
-http POST localhost:8080/automations name="Good morning" \
+http POST localhost:8000/api/v1/automations name="Good morning" \
   actions:='[ \
         { "id": 1 } \
         { \
@@ -211,10 +211,10 @@ http POST localhost:8080/automations name="Good morning" \
 ```
 
 ### List all automations
-`http localhost:8080/automations`
+`http localhost:8000/api/v1/automations`
 
 ### Get info about an automation
-`http localhost:8080/automations/<id>`
+`http localhost:8000/api/v1/automations/<id>`
 
 ### Response
 ```json
@@ -244,4 +244,4 @@ http POST localhost:8080/automations name="Good morning" \
 ### Activate an automation
 This can be used to activate an automation manually without it's condition met.
 
-`http localhost:8080/automations/<id>/activate`
+`http localhost:8000/api/v1/automations/<id>/activate`
