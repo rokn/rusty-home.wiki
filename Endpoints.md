@@ -57,27 +57,6 @@ A device is just an identificator for one of your devices. It can be anything fr
 
 An action is any type of thing that can be done with a device. From turning it on and off, to setting the bulb's brightness or changing your AC's temperature.
 
-### Get all actions for device
-`http localhost:8000/api/v1/devices/<device_id>/actions`
-
-### Response
-```json
-[
-  {
-    "id": 1,
-    "name": "Turn on",
-    "params": [],
-    "action_link": "localhost:8000/api/v1/devices/1/actions/1/activate"
-  },
-  {
-    "id": 2,
-    "name": "Turn off",
-    "params": [],
-    "action_link": "localhost:8000/api/v1/devices/1/actions/2/activate"
-  }
-]
-```
-
 ### Add a new action to a specific device
 `http POST localhost:8000/api/v1/devices/<device_id>/actions name=<name>`
 
@@ -98,16 +77,17 @@ http POST localhost:8000/api/v1/devices/<device_id>/actions name="Set Brightness
 ```
 
 Parameter types for actions can be one of these:
--`"percentage"` - allow value from 0 to 100
--`"range"` - allows value between the other two fields `"min"` and `"max"` (defaults to 0 and 100)
+* `"percentage"` - allow value from 0 to 100
+* `"range"` - allows value between the other two fields `"min"` and `"max"` (defaults to 0 and 100)
 
 
 
 ### Get action info
-`http localhost:8000/api/v1/devices/<device_id>/actions/<id>`
+`http localhost:8000/api/v1/actions/<id>`
 ```json
 {
   "id": 1,
+  "device_id": 2,
   "name": "Turn on",
   "params": [],
   "action_link": "localhost:8000/api/v1/devices/1/actions/1/activate"
